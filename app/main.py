@@ -2,9 +2,9 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Any
-
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from app.api.routers import tasks, usuarios
 from app.core.config import obter_configuracao
@@ -44,9 +44,21 @@ async def ciclo_de_vida(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title="Todo List API",
-    description="Backend do ToDo List - curso Desenvolvedor Full Stack (SENAC).",
-    version="0.10.0",
+    description=(
+            "Backend do ToDo List - curso Desenvolvedor Full Stack (SENAC)."
+            "Para usar as rotas protegidas: faça login em `POST /usuarios/login`,"
+            "copie o `acessToken` e cole no botão **Authorize**."
+        ),
+    version="0.11.0",
     lifespan=ciclo_de_vida,
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=list(obter_configuracao().origens_permitidas),
+    allow_credentials=False, # o token vai no cabeçalho, não em cookie
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["X-Total-Count"],
 )
 
 
