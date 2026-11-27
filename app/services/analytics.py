@@ -99,7 +99,7 @@ class AnalyticsServico:
         if concluidas.empty:
             return None
         duracao = concluidas["concluido_em"] - concluidas["criado_em"]
-        return round(float((duracao.dt.total_seconds() / 86400).mean), 1)
+        return round(float((duracao.dt.total_seconds() / 86400).mean()), 1)
     @staticmethod
     def _por_dia_da_semana(concluidas: pd.DataFrame) -> dict[str, int]:
         """Em que dias da semana as tarefas são concluídas (todo o histórico)."""
